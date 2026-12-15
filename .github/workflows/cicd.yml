@@ -37,9 +37,6 @@ jobs:
             version-constraints: "'pandas==1.*' 'numpy==1.*'"
           - python-version: "3.15"
             version-constraints: "'pandas==1.*' 'numpy==1.*'"
-          # uv run segfaults for windows on python 3.13
-          - os: "windows-latest"
-            python-version: '3.13'
           # numpy build issues on macos-latest
           - os: "macos-latest"
             python-version: '3.13'

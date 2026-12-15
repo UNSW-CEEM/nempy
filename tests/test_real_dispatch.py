@@ -74,8 +74,8 @@ def test_real_interval_solves_repeatedly_without_crashing(real_dispatch_run):
 
 def test_real_interval_energy_prices_match_nemde(real_dispatch_run):
     prices = solved_prices(real_dispatch_run)
-    assert prices, 'No solve finished ({}).\n{}'.format(
-        installed_solver_versions(), real_dispatch_run.stderr[-3000:])
+    assert len(prices) == REPEATS, 'Only {} of {} solves finished ({}).\n{}'.format(
+        len(prices), REPEATS, installed_solver_versions(), real_dispatch_run.stderr[-3000:])
     with sqlite3.connect(SAMPLE_DATABASE) as con:
         # ROP is the regional price before any price scaling by AEMO.
         historical = dict(con.execute(
