@@ -78,6 +78,11 @@ jobs:
       - name: Report resolved versions
         run: uv run --no-sync python -c "import sys, pandas, numpy; print(sys.version); print('pandas', pandas.__version__); print('numpy', numpy.__version__)"
 
+      # cbcbox supplies the CBC solver binary for mip 1.17+; it is absent with mip 1.16.
+      - name: Report solver versions
+        run: uv pip list | grep -i -E "^(mip|cbcbox|cffi) "
+        shell: bash
+
       - name: Run tests
         run: uv run --no-sync pytest tests src -ra --doctest-modules
 
