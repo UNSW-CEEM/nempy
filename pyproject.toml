@@ -13,7 +13,12 @@ maintainers = [
 dependencies = [
     # mip 1.17 requires Python 3.10+. 1.16rc0's CBC aborts on Python 3.11+.
     "mip==1.16rc0; python_version < '3.10'",
-    "mip>=1.17,<2; python_version >= '3.10'",
+    "mip>=1.17.6,<2; python_version >= '3.10'",
+    # mip 1.17+ takes its CBC binary from cbcbox, and only sets a minimum version. cbcbox
+    # 2.931 to 2.937 crash with an access violation on real dispatch intervals (seen on
+    # Windows), so pin the last build that does not. mip 2 requires cbcbox>=2.936.
+    # tests/test_real_dispatch.py guards this pin.
+    "cbcbox==2.929; python_version >= '3.10'",
     "pandas>=1.5",
     "xmltodict",
     "requests>=2.0.0",
