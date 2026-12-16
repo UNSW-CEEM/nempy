@@ -175,6 +175,11 @@ class RawInputsLoader:
         """
         return self.xml.get_unit_fast_start_parameters()
 
+    def get_fast_start_threshold(self):
+        """Direct interface to :func:`nempy.historical_inputs.xml_cache.XMLCacheManager.get_fast_start_threshold <nempy.historical_inputs.xml_cache.XMLCacheManager.get_fast_start_threshold>`
+        """
+        return self.xml.get_fast_start_threshold()
+
     def is_over_constrained_dispatch_rerun(self):
         """Checks if the over constrained dispatch rerun process was used by AEMO to dispatch this interval.
 
