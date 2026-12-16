@@ -61,8 +61,9 @@ jobs:
         with:
           enable-cache: true
 
+      # --locked fails the job if uv.lock doesn't match pyproject.toml, rather than updating it
       - name: Sync dependencies
-        run: uv sync
+        run: uv sync --locked
 
       - name: Resync with restricted versions
         if: ${{ matrix.version-constraints != '' }}
@@ -102,7 +103,7 @@ jobs:
           enable-cache: true
       # Sync dependencies
       - name: Sync dependencies
-        run: uv sync
+        run: uv sync --locked
       # Build
       - name: Build
         run: uv build
