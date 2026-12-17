@@ -78,6 +78,7 @@ class UnitData:
         self.volume_bids = self._map_direction_to_volume_bids(volume_bids, self.price_bids)
 
         self.fast_start_profiles = self.raw_input_loader.get_unit_fast_start_parameters()
+        self.fast_start_threshold = self.raw_input_loader.get_fast_start_threshold()
         self.initial_conditions = self.raw_input_loader.get_unit_initial_conditions()
         self.uigf_values = self.raw_input_loader.get_UIGF_values()
 
@@ -438,11 +439,12 @@ class UnitData:
         fast_start_profiles = self.fast_start_profiles
         fast_start_profiles = an.map_aemo_column_names_to_nempy_names(fast_start_profiles)
         if unconstrained_dispatch is not None:
-            fast_start_profiles = self._update_modes(fast_start_profiles, unconstrained_dispatch)
+            fast_start_profiles = self._update_modes(fast_start_profiles, unconstrained_dispatch,
+                                                     self.fast_start_threshold)
         return fast_start_profiles
 
     @staticmethod
-    def _update_modes(fast_start_profiles, unconstrained_dispatch):
+    def _update_modes(fast_start_profiles, unconstrained_dispatch, fast_start_threshold):
         unconstrained_dispatch = unconstrained_dispatch[unconstrained_dispatch['service'] == 'energy']
         fast_start_profiles = pd.merge(fast_start_profiles, unconstrained_dispatch, on='unit')
         fsp = fast_start_profiles
@@ -451,9 +453,10 @@ class UnitData:
         fsp['temp_time_in_current_mode'] = fsp['time_in_current_mode']
         fsp['temp_current_mode'] = fsp['current_mode']
 
-        # Commit uncommited units with nonzero unconstrained dispatch
+        # Commit uncommited units with an unconstrained dispatch above NEMDE's fast start threshold.
+        # A threshold of zero would commit units on solver noise (e.g. 1e-28 MW).
         fsp['temp_current_mode'] = np.where((fsp['current_mode'] == 0) &
-                                   (fsp['dispatch'] > 0.0), 1,
+                                   (fsp['dispatch'] > fast_start_threshold), 1,
                                    fsp['current_mode'])
 
         # Move units from mode one to mode two
