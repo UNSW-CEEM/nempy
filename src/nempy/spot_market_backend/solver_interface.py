@@ -45,11 +45,6 @@ class InterfaceToSolver:
         self.linear_mip_model.infeas_tol = INFEAS_TOL
         self.linear_mip_model.lp_method = LP_Method.DUAL
 
-        if solver_name == 'CBC':
-            from mip.cbc import cbc_set_parameter
-            # dual simplex has empirically been faster than primal simplex
-            cbc_set_parameter(self.mip_model.solver, 'lpMethod', 'dual')
-
     def add_variables(self, decision_variables):
         """Add decision variables to the model.
 

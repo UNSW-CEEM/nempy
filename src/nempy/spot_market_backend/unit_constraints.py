@@ -547,7 +547,9 @@ def fast_start_mode_three_constraints(fast_start_profile):
 def fast_start_mode_four_constraints(fast_start_profile):
     units_ending_in_mode_four = fast_start_profile[fast_start_profile['end_mode'] == 4].copy()
     alpha = units_ending_in_mode_four['time_in_end_mode'] / units_ending_in_mode_four['mode_four_length']
-    alpha.loc[units_ending_in_mode_four['time_in_end_mode'] == 0] = 0.
+    # A zero length mode four is already complete, so (like any completed mode four) the lower
+    # bound has fallen to zero. The division above gives NaN (0/0) in this case.
+    alpha.loc[units_ending_in_mode_four['mode_four_length'] == 0] = 1.0
     units_ending_in_mode_four['target'] = units_ending_in_mode_four['min_loading'] * (1 - alpha)
     units_ending_in_mode_four['min'] = units_ending_in_mode_four['target']
     units_ending_in_mode_four['max'] = units_ending_in_mode_four['target']
