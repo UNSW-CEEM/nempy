@@ -702,6 +702,28 @@ class XMLCacheManager:
             violations[name] = float(inputs['Case'][aemo_name])
         return violations
 
+    def get_fast_start_threshold(self):
+        """Get the dispatch level, in MW, above which NEMDE commits a fast start unit that is in mode zero.
+
+        In the first, unconstrained, dispatch run a unit in mode zero is started only if its dispatch is greater
+        than this threshold. For more info :download:`see AEMO docs <../../docs/pdfs/Fast_Start_Unit_Inflexibility_Profile_Model_October_2014.pdf>`.
+
+        Examples
+        --------
+        >>> manager = XMLCacheManager('test_nemde_cache')
+
+        >>> manager.load_interval('2024/07/10 12:05:00')
+
+        >>> manager.get_fast_start_threshold()
+        0.005
+
+        Returns
+        -------
+        float
+        """
+        inputs = self.xml['NEMSPDCaseFile']['NemSpdInputs']
+        return float(inputs['Case']['@FastStartThreshold'])
+
     def is_intervention_period(self):
         """Check if the interval currently loaded was subject to an intervention.
 
